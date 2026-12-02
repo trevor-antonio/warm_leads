@@ -21,10 +21,11 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 class Base(DeclarativeBase):
     pass
 
-
+# hands a session to a route
 def get_db():
     db = SessionLocal()
     try:
+        # pauses and hands the session to a route and then cleans up afterwards
         yield db
     finally:
         db.close()
